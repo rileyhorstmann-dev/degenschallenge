@@ -111,6 +111,15 @@
     .sectionTitle>div:first-child{min-width:0}.progressRing{flex-shrink:0}.tabPanel>.card+.card{margin-top:14px}
     @media(max-width:640px){.tabBtn{font-size:11px;min-height:44px;padding:8px 1px}.tabs{gap:2px;padding:5px}.habitLegend{grid-template-columns:1fr}.habitTable th:first-child{width:36px}.habitTable thead th{font-size:10px;overflow-wrap:anywhere}.habitTable th,.habitTable td{padding:2px}.hero h1{line-height:1;letter-spacing:-.04em;font-size:clamp(30px,9vw,44px)}.calendarNav{gap:6px}.calendarNav .btn{padding:10px}.goal{grid-template-columns:auto minmax(0,1fr) auto;gap:8px}.goal:not(:has(input)){grid-template-columns:minmax(0,1fr) auto}.goal small{line-height:1.45}.sectionTitle{gap:8px}.progressRing{width:80px;height:80px}.sectionTitle h2{font-size:22px}}
 
+
+    /* Two-tab, habits-first club: scoring paused, historical logs retained. */
+    .tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .motivationGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.motivationGrid .mission{margin:0}.restartMission{grid-column:1/-1}
+    .toolDetails{margin-top:14px;border:1px solid var(--line);padding:14px;border-radius:16px;background:#090612}.toolDetails summary{cursor:pointer;font-weight:800;min-height:30px}.toolDetails[open] summary{margin-bottom:12px}.toolDetails input[type=date]{max-width:100%}
+    .crewGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.crewStatus{color:#9cf6e9;font-size:13px}.consistencyNumber{font-size:42px;font-weight:900;color:var(--blue);margin:14px 0}.consistencyNumber span{font-size:16px;color:var(--muted)}
+    #savePrivateBtn{margin-top:14px}.calendarHome{margin-top:14px}#missionCard .mission span{line-height:1.6}.hero h1{line-height:1}
+    @media(max-width:640px){.motivationGrid{grid-template-columns:1fr}.tabBtn{font-size:14px}.crewGrid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -125,42 +134,29 @@
 
   <nav class="tabs glass" aria-label="App tabs">
     <button class="tabBtn active" data-tab="today" type="button">Today</button>
-    <button class="tabBtn" data-tab="calendar" type="button">Calendar</button>
-    <button class="tabBtn" data-tab="leaderboard" type="button">Board</button>
-    <button class="tabBtn" data-tab="progress" type="button">Progress</button>
-    <button class="tabBtn" data-tab="rules" type="button">Rules</button>
+    <button class="tabBtn" data-tab="club" type="button">Club</button>
   </nav>
 
   <section id="tab-today" class="tabPanel active">
-    <main class="todayGrid">
-      <section class="card glass">
-        <div class="sectionTitle"><div><h2 id="title">Today</h2><div class="small">Unlock your name, hit the highest-value goals first, send props, and save.</div></div><div class="progressRing" id="dailyRing" style="--pct:0%"><strong id="dailyPct">0%</strong></div></div>
-        <div id="reactionTop" class="reactionCard reactionTop"></div>
-        <div id="missionCard"></div>
-        <div class="toolbar"><input id="date" type="date" /><button class="btn ghost" id="clearBtn" type="button">Clear day</button></div>
-        <div class="goals" id="goals"></div>
-        <div class="saveBar"><button class="btn primary" id="saveBtn" type="button">Save Check-In</button></div>
-        <div id="reactionBottom" class="reactionCard reactionBottom"></div>
-        <textarea id="summary" class="hidden" readonly></textarea>
-      </section>
-    </main>
-  </section>
-
-
-  <section id="tab-calendar" class="tabPanel"><section class="card glass">
+    <section class="card glass"><div class="sectionTitle"><div><h2>Today</h2><p class="small">A little momentum. A few good choices. One day at a time.</p></div></div><div id="missionCard" class="motivationGrid"></div></section>
+    <section class="card glass calendarHome">
     <div class="calendarHeader"><div><h2 id="calendarTitle">Monthly Reset</h2><p class="small">Small daily habits. Progress over perfection.</p></div><button class="btn" id="calendarUnlock" type="button">Unlock my checklist</button></div>
     <div class="calendarNav"><button class="btn" id="calendarPrev" aria-label="Previous month" type="button">←</button><label class="small" for="calendarMonth">Month</label><input type="month" id="calendarMonth" aria-label="Checklist month"><button class="btn" id="calendarNext" aria-label="Next month" type="button">→</button><button class="btn" id="calendarCurrent" type="button">This month</button></div>
     <details><summary>Habit guide · what counts?</summary><div id="habitLegend" class="habitLegend"></div></details>
-    <p class="small">Tap a box to check or uncheck it. Each change saves automatically. Future days stay locked. Hydrate and Eat share your Today checkmarks; the other habits are tracking-only, with no extra points. Existing challenge scoring and dates are unchanged.</p>
+    <p class="small">Tap a box to check or uncheck it. Each change saves automatically. Future days stay locked. Your five daily habits live here—one checklist, no scorekeeping.</p>
     <div id="calendarSaveState" role="status" aria-live="polite"></div><div id="calendarGrid"></div>
     <div class="calendarFooter">Missed a day? No starting over. Just pick it back up tomorrow.</div>
-  </section></section>
-
-  <section id="tab-leaderboard" class="tabPanel"><section class="card glass"><div class="sectionTitle"><div><h2>Leaderboard</h2><div class="small">Weekly points, total points, and crew energy in one place.</div></div></div><div id="leaderFull" class="leader"></div></section><section class="card glass"><div class="sectionTitle"><div><h2>Weekly Snapshot</h2><div id="weeklyAllRange" class="small"></div></div></div><div id="weeklyAll" class="weeklyAll"></div></section><section class="card glass messageBoard"><div class="sectionTitle"><div><h2>Hype Board</h2><div class="small">Post motivation, call your shot, and tag the crew with @.</div></div></div><div id="messageBoard"></div></section></section>
-
-  <section id="tab-progress" class="tabPanel"><section class="card glass"><div class="sectionTitle"><div><h2 id="progressTitle">Progress</h2><div class="small">Targets, badges, private progress, and calories — all on one page.</div></div></div><h2>Weekly Goal Status</h2><div id="goalStatus" class="statusGrid" style="margin-top:12px"></div><h2 style="margin-top:18px">Progress Visuals</h2><div id="progressVisuals" class="progressGrid" style="margin-top:12px"></div><h2 style="margin-top:18px">Badges</h2><div id="badges" class="badgeGrid" style="margin-top:12px"></div><div class="privateBox"><h2>Private Weigh-In / Photo Progress</h2><div class="small">Unlock your name to log weight, a photo link, and a quick private note.</div><div id="privateProgress"></div></div><div class="privateBox"><h2>Calories</h2><div class="small">Simple private calorie tracking for the selected date.</div><div id="calorieCounter"></div></div><div class="pinBox"><h2>Change My PIN</h2><div class="small">Unlock your name first, then set a new PIN for next time.</div><div id="pinChange"></div></div></section></section>
-
-  <section id="tab-rules" class="tabPanel"><section class="card glass"><h2>Rules / Scoring</h2><div class="small">Simple enough to use every day. Savage enough to stay fun.</div><div id="rulesList" class="weeklyAll"></div></section></section>
+  </section>
+  </section>
+  <section id="tab-club" class="tabPanel">
+    <section class="card glass"><div class="sectionTitle"><div><h2>Club Progress</h2><p class="small" id="clubRange"></p></div></div><div id="clubPersonal" class="progressGrid"></div><h3 style="margin-top:20px">The crew is showing up</h3><p class="small">Every check-in counts. No rankings, just steady momentum together.</p><div id="clubCrew" class="crewGrid"></div></section>
+    <section class="card glass"><h2>Club Chat</h2><p class="small">Share a win, a photo link, or tomorrow’s plan. Encourage the crew.</p><div id="messageBoard"></div></section>
+    <section class="card glass"><h2>My Tools</h2><p class="small">Optional personal tools, kept out of the daily flow.</p><button class="btn" id="toolsUnlock" type="button">Unlock my tools</button>
+      <details class="toolDetails"><summary>Weigh-in &amp; progress notes</summary><label class="small" for="date">Progress date</label><input id="date" type="date"><div id="privateProgress"></div><button class="btn primary" id="savePrivateBtn" type="button">Save private progress</button></details>
+      <details class="toolDetails"><summary>Calorie tracker</summary><p class="small">Uses the progress date above.</p><div id="calorieCounter"></div></details>
+      <details class="toolDetails"><summary>PIN settings</summary><div id="pinChange"></div></details>
+    </section>
+  </section>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -186,17 +182,6 @@ const CHALLENGE_END = "2026-11-03";
 const CHALLENGE_DOC = "spicy_sweaty_2026";
 const PEOPLE = ["Riley", "Cilly", "Mighty Mouse", "Fakkasha", "J Money"];
 const DEFAULT_PINS = {"Riley":"1111", "Cilly":"2222", "Mighty Mouse":"3333", "Fakkasha":"4444", "J Money":"5555"};
-const GOALS = [
-  {id:"strength", icon:"🏋️", name:"Strength Training", short:"Strength", points:3, target:2, detail:"At least 30 minutes. Goal: 2x/week."},
-  {id:"cardio", icon:"🏃", name:"Cardio", short:"Cardio", points:3, target:3, detail:"At least 30 minutes medium-high effort. Goal: 3x/week."},
-  {id:"water", icon:"💧", name:"Water", short:"Water", points:2, target:7, detail:"Drink at least 64oz of water."},
-  {id:"clean", icon:"🥗", name:"Clean Eating", short:"Clean eating", points:5, target:6, detail:"Choose mostly whole foods, lean protein, vegetables, fruit, and smart portions. Skip the random snack goblin behavior."},
-  {id:"weigh", icon:"⚖️", name:"Monday Weigh-In", short:"Weigh-in", points:2, target:1, detail:"Weigh yourself every Monday and log privately.", mondayOnly:true}
-];
-const REMINDERS = [
-  {icon:"📵", name:"No Scrolling Before Bed", detail:"Reminder: put the phone away at least 15 minutes before bed so your brain can stop acting like a raccoon in a casino."},
-  {icon:"🧘", name:"Rest / Recovery Days", detail:"Reminder: take 1–2 recovery days each week. Walk, stretch, sleep, hydrate, and let the gains actually land."}
-];
 const CLEAN_MOTIVATIONS = [
   ["Clean eating is not punishment.", "It is you choosing fuel that does not make tomorrow-you file a complaint."],
   ["Protein first. Chaos later.", "Build the plate around protein, add color, drink water, and make the snack goblin earn a permit."],
@@ -235,35 +220,24 @@ const BONUS_CHALLENGES = [
   ["Water Before Coffee", "Drink 16 ounces of water before coffee or soda."],
   ["Mini Murph Energy", "3 rounds: 10 squats, 8 pushups, 20 jumping jacks."],
   ["Recovery Pro", "10-minute easy walk plus 10-minute stretch."],
-  ["Discipline Double", "Pick one checked goal and do 10 extra minutes of it."]
+  ["Discipline Double", "Pick a movement you enjoy and do 10 extra minutes at your own pace."]
 ];
 const MOTIVATIONS = [
   ["Tiny win. Big main-character energy.", "Check one thing. Then another. Suddenly you’re a disciplined little menace."],
   ["The couch is lying to you.", "It says rest. Your future abs say negotiate harder."],
   ["Hydrate and dominate.", "Water first, chaos second. We are building a responsible beast."],
-  ["Do it for the group chat receipts.", "A checked box today is emotional damage to everyone below you on the board."],
+  ["Do it for the group chat receipts.", "A checkmark today might be the nudge a friend needs to show up too."],
   ["No zeroes, just spicy momentum.", "Even one clean check-in keeps the wheels from falling off the wagon."],
   ["Today’s goal: become slightly harder to kill.", "A walk, some water, or clean food counts. Be dramatic later."],
   ["Your future self is watching.", "And honestly, they’d prefer you stop negotiating with your excuses."],
   ["Stack the boring wins.", "Boring wins become loud results. Annoying, but true."],
-  ["Be the reason someone else has to lock in.", "Nothing motivates friends like friendly scoreboard pressure."],
+  ["Be the reason someone else has to lock in.", "Showing up together makes the next good choice easier."],
   ["Sweat optional. Effort mandatory.", "Move something, drink something, log something. Elegant chaos."],
   ["Discipline goblin mode: activated.", "Small checkmarks. Big smugness."],
-  ["If motivation is missing, use spite politely.", "Encouraging, legal, and excellent for points."
+  ["If motivation is missing, use spite politely.", "Encouraging, practical, and a reason to keep going."
   ]
 ];
-const REACTS = ["🎉","👏","🔥","💪","🐐","🙌"];
-const WELLNESS_PEOPLE = [];
 const RENAMES = {"Dyl":"Fakkasha", "Margs":"Mighty Mouse"};
-const WELLNESS_JOKES = [
-  {saunaTitle:"Congratulations, you just became human beef jerky.", saunaBody:"Please drink water before your organs start filing a formal complaint.", plungeTitle:"Optional villain origin story: become a fancy popsicle.", plungeBody:"Log the minutes before the soul sends a strongly worded email."},
-  {saunaTitle:"Sweat session complete: body now in raisin mode.", saunaBody:"Hydrate like you owe water money.", plungeTitle:"Cold plunge: premium character development.", plungeBody:"Enter human. Exit emotionally refrigerated."},
-  {saunaTitle:"The sauna took a security deposit in electrolytes.", saunaBody:"Pay it back with water before your cells start unionizing.", plungeTitle:"Ice bath unlocked: spicy freezer DLC.", plungeBody:"Log the time before your ancestors feel the chill."},
-  {saunaTitle:"You have been slow-cooked for wellness.", saunaBody:"Drink water so you do not become artisanal jerky.", plungeTitle:"Cold plunge: voluntary penguin internship.", plungeBody:"Track the minutes of heroic poor decision-making."},
-  {saunaTitle:"Sweat forecast: aggressively moist.", saunaBody:"Hydrate before your bloodstream starts buffering.", plungeTitle:"Ice cube mode activated.", plungeBody:"Record how long you spent negotiating with hypothermia."},
-  {saunaTitle:"Sauna complete: pores opened a group chat.", saunaBody:"They voted unanimously for more water.", plungeTitle:"Cold plunge: shrink-wrap for the soul.", plungeBody:"Log the minutes before your confidence defrosts."},
-  {saunaTitle:"Hot room, bold choices, questionable moisture levels.", saunaBody:"Drink water like your warranty depends on it.", plungeTitle:"Cold plunge: the lake said absolutely not.", plungeBody:"Track the shivers. Science probably respects it."}
-];
 const $ = (id) => document.getElementById(id);
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
 const key = (person,date) => `${person}|${date}`;
@@ -286,67 +260,23 @@ Object.keys(unlocked).forEach(name=>{ if(!PEOPLE.includes(name)){ delete unlocke
 if(unlockedMigrated) localStorage.setItem("ssc_unlocked", JSON.stringify(unlocked));
 let pendingPerson = null;
 let pendingAfterUnlock = null;
-let cheerSender = localStorage.getItem("ssc_cheer_sender") || "";
-if(RENAMES[cheerSender]){ cheerSender = RENAMES[cheerSender]; localStorage.setItem("ssc_cheer_sender", cheerSender); }
-if(cheerSender && !PEOPLE.includes(cheerSender)){ cheerSender = ""; localStorage.setItem("ssc_cheer_sender", cheerSender); }
 function clone(obj){ return JSON.parse(JSON.stringify(obj || {logs:{}})); }
 function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
 function ensureLogs(){ if(!draft.logs) draft.logs = {}; }
 function pins(source=draft){ return source.logs?.__pins || {}; }
 function getPin(person, source=draft){ return pins(source)[person] || DEFAULT_PINS[person]; }
-function reactions(source=draft){ return source.logs?.__reactions || {}; }
-function reactionInfo(value){ if(typeof value==="number") return {count:value,senders:{}}; if(value&&typeof value==="object") return {count:Number(value.count)||Object.values(value.senders||{}).reduce((a,b)=>a+(Number(b)||0),0),senders:{...(value.senders||{})}}; return {count:0,senders:{}}; }
-function reactionSenderText(info){ return Object.entries(info.senders||{}).map(([p,c])=>`${p}${c>1?` ×${c}`:""}`).join(", "); }
-function defaultCheerSender(){ if(PEOPLE.includes(cheerSender)) return cheerSender; return PEOPLE.find(p=>unlocked[p]&&p!==selected) || PEOPLE.find(p=>p!==selected) || PEOPLE[0]; }
 function messages(source=draft){ return Array.isArray(source.logs?.__messages) ? source.logs.__messages : []; }
 function tagFor(person){ return "@" + person.replace(/\s+/g,"_"); }
 function formatTime(ms){ try{return new Date(ms||Date.now()).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});}catch{return "just now";} }
 function messageTextHtml(text=""){ let html=esc(text); PEOPLE.forEach(p=>{ const tag=tagFor(p); html=html.replaceAll(esc(tag), `<span class="mentionChip">${esc(tag)}</span>`); }); return html; }
 function migrateData(source){ source.logs = source.logs || {}; source._migratedNames=false; const logs=source.logs; Object.entries(RENAMES).forEach(([oldName,newName])=>{ Object.keys(logs).forEach(k=>{ if(k.startsWith(oldName+"|")){ const next=k.replace(oldName+"|",newName+"|"); logs[next]={...(logs[next]||{}),...(logs[k]||{})}; delete logs[k]; source._migratedNames=true; }}); if(logs.__pins?.[oldName] && !logs.__pins[newName]){ logs.__pins[newName]=logs.__pins[oldName]; delete logs.__pins[oldName]; source._migratedNames=true; } if(logs.__reactions){ Object.keys(logs.__reactions).forEach(k=>{ if(k.startsWith(oldName+"|")){ const next=k.replace(oldName+"|",newName+"|"); logs.__reactions[next]={...(logs.__reactions[next]||{}),...(logs.__reactions[k]||{})}; delete logs.__reactions[k]; source._migratedNames=true; }}); } }); return source; }
 function getLog(source, person, date){ return source.logs?.[key(person,date)] || {}; }
-function dailyBonus(date){ const idx=[...date].reduce((s,c)=>s+c.charCodeAt(0),0)%BONUS_CHALLENGES.length; const [name,detail]=BONUS_CHALLENGES[idx]; return {id:"bonus", icon:"⚡", name:`Daily Bonus: ${name}`, short:"Daily bonus", points:1, target:7, detail}; }
+function dailyBonus(date){ const idx=[...date].reduce((s,c)=>s+c.charCodeAt(0),0)%BONUS_CHALLENGES.length; const [name,detail]=BONUS_CHALLENGES[idx]; return {id:"bonus", icon:"⚡", name:`Daily Bonus: ${name}`, short:"Daily bonus", detail}; }
 function dailyMotivation(date){ const idx=([...date].reduce((s,c)=>s+c.charCodeAt(0),0)+3)%MOTIVATIONS.length; const [title,detail]=MOTIVATIONS[idx]; return {title,detail}; }
-function goalsForDate(date){ return [...GOALS.filter(g=>!g.mondayOnly || isMonday(date)), dailyBonus(date)]; }
-function logHasCheckIn(log,date){ return goalsForDate(date).some(g=>log?.[g.id] && (!g.mondayOnly || isMonday(date))); }
-function dayPoints(log,date){ return goalsForDate(date).reduce((sum,g)=> sum + (log?.[g.id] && (!g.mondayOnly || isMonday(date)) ? g.points : 0), 0); }
-function checkedNames(log,date){ return goalsForDate(date).filter(g=>log?.[g.id] && (!g.mondayOnly || isMonday(date))).map(g=>g.short); }
-function total(person, source=draft){ return Object.entries(source.logs || {}).filter(([k])=>k.startsWith(person+"|") && inChallenge(k.split("|")[1])).reduce((sum,[k,l])=>sum+dayPoints(l,k.split("|")[1]),0); }
-function hasAnyCheckIn(person, source=draft){ return Object.entries(source.logs || {}).some(([k,l])=>k.startsWith(person+"|")&&inChallenge(k.split("|")[1])&&logHasCheckIn(l,k.split("|")[1])); }
 function yesterdayISO(){ const d=dateFromISO(todayISO()); d.setDate(d.getDate()-1); return fmt(d); }
-function streakThrough(person, endDate=todayISO(), source=draft){ let d=dateFromISO(endDate), count=0; for(let i=0;i<370;i++){ const ds=fmt(d); if(logHasCheckIn(getLog(source,person,ds),ds)){ count++; d.setDate(d.getDate()-1); } else break; } return count; }
-function displayStreak(person){ const today=todayISO(); const todayDone=logHasCheckIn(getLog(draft,person,today),today); return todayDone ? streakThrough(person,today) : streakThrough(person,yesterdayISO()); }
-function streakLabel(person){ const s=displayStreak(person); if(s>0) return `🔥 ${s} day${s===1?"":"s"} streak`; return hasAnyCheckIn(person) ? "🔥 0 day streak" : "Fresh start"; }
-function selectedWeekDays(){ const base=dateFromISO($("date").value); const diff=base.getDay(); base.setDate(base.getDate()-diff); return Array.from({length:7},(_,i)=>{const d=new Date(base); d.setDate(base.getDate()+i); return d;}); }
-function streak(person, source=draft){ let d=new Date(todayISO()+"T12:00:00"), count=0; for(let i=0;i<370;i++){ const ds=fmt(d); if(logHasCheckIn(getLog(source,person,ds),ds)){ count++; d.setDate(d.getDate()-1); } else break; } return count; }
-function bestStreak(person, source=draft){ const dates=Object.entries(source.logs||{}).filter(([k,l])=>k.startsWith(person+"|")&&inChallenge(k.split("|")[1])&&logHasCheckIn(l,k.split("|")[1])).map(([k])=>k.split("|")[1]).sort(); let best=0,cur=0,prev=null; dates.forEach(ds=>{ const d=new Date(ds+"T12:00:00"); if(prev){ const diff=(d-prev)/(1000*60*60*24); cur=diff===1?cur+1:1; } else cur=1; best=Math.max(best,cur); prev=d; }); return best; }
-function weeklyStats(person, days=selectedWeekDays()){ const daily=days.map(d=>{const ds=fmt(d), log=getLog(draft,person,ds), names=checkedNames(log,ds); return {date:ds,label:d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}),names,points:dayPoints(log,ds),log};}); return {daily, points:daily.reduce((s,d)=>s+d.points,0), daysLogged:daily.filter(d=>d.names.length).length}; }
-function wellnessDay(log){ return !!(log?._saunaUsed || log?._coldPlungeUsed); }
-function wellnessStreak(person, source=draft){ let d=new Date(todayISO()+"T12:00:00"), count=0; for(let i=0;i<370;i++){ const ds=fmt(d); if(wellnessDay(getLog(source,person,ds))){ count++; d.setDate(d.getDate()-1); } else break; } return count; }
-function wellnessStats(person, days=selectedWeekDays()){ const logs=days.map(d=>getLog(draft,person,fmt(d))); return {saunaDays:logs.filter(l=>l._saunaUsed).length, plungeDays:logs.filter(l=>l._coldPlungeUsed).length, comboDays:logs.filter(l=>l._saunaUsed&&l._coldPlungeUsed).length, saunaMinutes:logs.reduce((s,l)=>s+(Number(l._saunaMinutes)||0),0), plungeMinutes:logs.reduce((s,l)=>s+(Number(l._coldPlungeMinutes)||0),0), streak:wellnessStreak(person)}; }
-function wellnessJoke(date){ return WELLNESS_JOKES[[...date].reduce((s,c)=>s+c.charCodeAt(0),0)%WELLNESS_JOKES.length]; }
-function goalCount(person, goalId, days=selectedWeekDays()){ return days.filter(d=>getLog(draft,person,fmt(d))?.[goalId] && (!(GOALS.find(g=>g.id===goalId)?.mondayOnly) || isMonday(fmt(d)))).length; }
-function leaders(){ return PEOPLE.map(p=>({p,score:total(p),streak:streak(p),best:bestStreak(p),week:weeklyStats(p).points})).sort((a,b)=>b.score-a.score || b.streak-a.streak); }
-function saunaText(log){ const sauna=log?._saunaUsed ? ` | Sauna: ${log._saunaTemp ? `${log._saunaTemp}°` : "temp not logged"} for ${log._saunaMinutes ? `${log._saunaMinutes} min` : "minutes not logged"}` : ""; const plunge=log?._coldPlungeUsed ? ` | Cold plunge: ${log._coldPlungeMinutes ? `${log._coldPlungeMinutes} min` : "time not logged"}` : ""; return sauna + plunge; }
-function summaryText(){ const d=$("date").value, l=getLog(draft,selected,d), names=checkedNames(l,d), s=streak(selected); return `${selected} - ${d}: ${names.length ? names.join(", ") : "No goals completed"} (${dayPoints(l,d)} pts) | Streak: ${s} day${s===1?"":"s"}${saunaText(l)}`; }
-function dailyPossible(date){ return goalsForDate(date).reduce((s,g)=>s+g.points,0); }
-function visibleGoals(date){ return goalsForDate(date).sort((a,b)=>(b.points>0)-(a.points>0) || b.points-a.points); }
-function renderPeople(){ const sel=$("personSelect"); sel.innerHTML=PEOPLE.map(p=>`<option value="${esc(p)}" ${p===selected?'selected':''}>${esc(p)} — ${weeklyStats(p).points} wk / ${total(p)} total</option>`).join(""); sel.onchange=()=>choosePerson(sel.value); }
+function renderPeople(){ const sel=$("personSelect"); sel.innerHTML=PEOPLE.map(p=>`<option value="${esc(p)}" ${p===selected?'selected':''}>${esc(p)}</option>`).join(""); sel.onchange=()=>choosePerson(sel.value); }
 function cleanMotivation(date){ const idx=([...date].reduce((s,c)=>s+c.charCodeAt(0),0)+7)%CLEAN_MOTIVATIONS.length; const [title,detail]=CLEAN_MOTIVATIONS[idx]; return {title,detail}; }
-function renderMission(){ const d=$("date").value, bonus=dailyBonus(d), vibe=dailyMotivation(d), clean=cleanMotivation(d); $("missionCard").innerHTML=`<div class="mission"><div class="label">⚡ 30-Day Restart • ${CHALLENGE_START} to ${CHALLENGE_END}</div><b>Welcome to The Degens Fit Club.</b><span>Blackout scoreboard. Fresh start. Hit cardio, strength, water, clean food, and one daily bonus. Small wins count — no zero days.</span></div><div class="mission"><div class="label">Daily Bonus • 1 pt</div><b>${esc(bonus.name.replace("Daily Bonus: ",""))}</b><span>${esc(bonus.detail)} Check it off below to grab the bonus.</span></div><div class="mission"><div class="label">Clean Eating • 5 pts</div><b>${esc(clean.title)}</b><span>${esc(clean.detail)}</span></div><div class="mission"><div class="label">Today’s Spark</div><b>${esc(vibe.title)}</b><span>${esc(vibe.detail)}</span></div>`; }
-function renderGoals(){ const d=$("date").value, log=getLog(draft,selected,d), pts=dayPoints(log,d), max=dailyPossible(d), pct=max?Math.round(pts/max*100):0; $("title").textContent=`${selected} Today`; const goalHtml=visibleGoals(d).map(g=>`<label class="goal ${log[g.id]?'done':''}"><input type="checkbox" data-goal="${g.id}" ${log[g.id]?'checked':''} /><div><b>${g.icon} ${esc(g.name)}</b><small>${esc(g.detail)}${unlocked[selected]?'':' Tap to unlock before editing.'}</small></div><span class="pts ${g.points===0?'zero':''}">${g.points} pts</span></label>`).join(""); const reminderHtml=`<div class="small" style="margin:14px 0 8px"><b>Reminders — no checkbox, no points, just don't be a chaos goblin.</b></div>`+REMINDERS.map(r=>`<div class="goal"><div><b>${r.icon} ${esc(r.name)}</b><small>${esc(r.detail)}</small></div><span class="pts zero">reminder</span></div>`).join(""); $("goals").innerHTML=goalHtml+reminderHtml; document.querySelectorAll("input[data-goal]").forEach(cb=>cb.addEventListener("change",()=>toggleGoal(cb.dataset.goal,cb.checked))); $("summary").value=summaryText(); $("dailyRing").style.setProperty('--pct',`${pct}%`); $("dailyPct").textContent=`${pct}%`; }
-function renderLeader(){ const html=leaders().map((r,i)=>`<div class="row"><div class="rank">${i+1}</div><div><div class="name">${esc(r.p)}</div><div class="small">Week ${r.week} pts</div><div class="mini"><span style="width:${Math.min(100,r.score/270*100)}%"></span></div></div><div class="points">${r.score}<span>Total</span></div></div>`).join(""); if($("leaderFull")) $("leaderFull").innerHTML=html; }
-function renderBanners(){ return; }
-function renderWeek(){ return; }
-function renderWeeklyAll(){ const days=selectedWeekDays(); $("weeklyAllRange").textContent=`${fmt(days[0])} to ${fmt(days[6])}`; $("weeklyAll").innerHTML=PEOPLE.map(person=>{ const w=weeklyStats(person,days); const counts=[...GOALS,{short:"Daily bonus",id:"bonus"}].map(g=>({short:g.short,count:goalCount(person,g.id,days)})).filter(g=>g.count); const tags=counts.length?counts.map(g=>`<span>${esc(g.short)} ×${g.count}</span>`).join(""):`<span>No check-ins yet</span>`; const badgeTags=earnedBadges(person).filter(b=>b[3]).map(b=>`<span>${esc(b[0])} ${esc(b[1])}</span>`).join(""); return `<article class="weeklyPerson"><div class="weeklyPersonTop"><h3>${esc(person)}</h3><div class="weeklyPts">${w.points}</div></div><div class="weeklyMeta">${w.daysLogged}/7 days checked in • ${w.points} pts this week</div><div class="tags"><span>${esc(streakLabel(person))}</span></div><div class="weeklyTags">${tags}</div>${badgeTags?`<div class="weeklyMeta">Earned badges</div><div class="weeklyTags">${badgeTags}</div>`:""}<div class="weeklyDaily">${w.daily.map(d=>`<div class="weeklyDay"><b>${esc(d.label)}</b><span>${esc(d.names.join(", ")||"None")}</span><strong>${d.points}</strong></div>`).join("")}</div></article>`; }).join(""); }
-function renderGoalStatus(){ const days=selectedWeekDays(); const statusGoals=[...GOALS,{id:"bonus",icon:"⚡",short:"Daily bonus",points:1,target:7}]; $("goalStatus").innerHTML=statusGoals.map(g=>{ const c=goalCount(selected,g.id,days), pct=Math.min(100,Math.round(c/(g.target||1)*100)), cls=pct>=100?'':pct>=60?'warn':'bad'; return `<div class="goalStatus"><div class="top"><b>${g.icon} ${esc(g.short)}</b><span>${c}/${g.target}</span></div><div class="bar ${cls}"><span style="width:${pct}%"></span></div><div class="small" style="margin-top:7px">${g.points ? `${g.points} pts each` : 'Tracked reminder'}</div></div>`; }).join(""); }
-function earnedBadges(person){ const days=selectedWeekDays(), totalScore=total(person), shownStreak=displayStreak(person), best=bestStreak(person), w=weeklyStats(person,days); const checks=Object.entries(draft.logs||{}).filter(([k,l])=>k.startsWith(person+'|')&&inChallenge(k.split('|')[1])&&logHasCheckIn(l,k.split('|')[1])).length; return [
-  ["🌱","First Win","First check-in",checks>=1],["🔥","3-Day Heater","3-day streak",best>=3||shownStreak>=3],["🦁","7-Day Legend","7-day streak",best>=7||shownStreak>=7],["💧","Hydration Hero","Water 5x this week",goalCount(person,'water',days)>=5],["💪","Strength Star","Strength 2x this week",goalCount(person,'strength',days)>=2],["🏃","Cardio Champ","Cardio 3x this week",goalCount(person,'cardio',days)>=3],["🥗","Clean Machine","Clean eating 5x this week",goalCount(person,'clean',days)>=5],["⚖️","Monday Check-In","Weigh-in complete",goalCount(person,'weigh',days)>=1],["⚡","Bonus Hunter","Daily bonus 5x this week",goalCount(person,'bonus',days)>=5],["🚀","Weekly Beast","40+ weekly points",w.points>=40],["💯","Century Club","100 total points",totalScore>=100]
-]; }
-function renderBadges(){ $("badges").innerHTML=earnedBadges(selected).map(([emoji,name,desc,ok])=>`<div class="badgeCard"><span class="badge ${ok?'earned':'locked'}">${ok?emoji:'🔒'} ${esc(name)}</span><div class="small" style="margin-top:9px">${esc(desc)}</div></div>`).join(""); }
-function renderProgressVisuals(){ const days=selectedWeekDays(), w=weeklyStats(selected,days), lastWeek=days.map(d=>{const x=new Date(d); x.setDate(x.getDate()-7); return x;}); const lw=weeklyStats(selected,lastWeek); $("progressTitle").textContent=`${selected} Progress`; $("progressVisuals").innerHTML=`<div class="progressCard"><h3>🔥 Current Streak</h3><div class="score">${displayStreak(selected)}</div><div class="small">Best streak: ${bestStreak(selected)} days</div></div><div class="progressCard"><h3>📈 Week Over Week</h3><div class="score">${w.points}</div><div class="small">Last week: ${lw.points} pts • ${w.points-lw.points>=0?'+':''}${w.points-lw.points} change</div></div><div class="progressCard"><h3>✅ Consistency</h3><div class="score">${w.daysLogged}/7</div><div class="small">Days checked in this week</div></div><div class="progressCard"><h3>🏆 Personal Total</h3><div class="score">${total(selected)}</div><div class="small">All-time challenge points</div></div>`; }
-function renderHallOfShame(){ return; }
-function reactionHtml(){ const k=key(selected,$("date").value), r=reactions()[k]||{}, sender=defaultCheerSender(); return `<h2>Cheers & Props</h2><div class="small">Send ${esc(selected)} daily encouragement. Props are tied to this selected date, so tomorrow starts fresh.</div><div class="cheerControls"><label class="small"><b>Cheering as</b></label><select id="cheerSenderSelect">${PEOPLE.map(p=>`<option value="${esc(p)}" ${p===sender?'selected':''}>${esc(p)}</option>`).join("")}</select></div><div class="reactBtns">${REACTS.map(e=>{ const info=reactionInfo(r[e]), from=reactionSenderText(info); return `<div class="reactItem"><button type="button" data-react="${e}">${e} ${info.count}</button>${from?`<div class="reactFrom">from ${esc(from)}</div>`:""}</div>`; }).join("")}</div>`; }
-function renderReactions(){ const top=$("reactionTop"), bottom=$("reactionBottom"), html=reactionHtml(); if(!top||!bottom) return; const showTop=!unlocked[selected]; top.innerHTML=showTop?html:""; bottom.innerHTML=showTop?"":html; top.classList.toggle("hidden",!showTop); bottom.classList.toggle("hidden",showTop); const select=$("cheerSenderSelect"); if(select) select.addEventListener("change",()=>{cheerSender=select.value; localStorage.setItem("ssc_cheer_sender",cheerSender);}); document.querySelectorAll('[data-react]').forEach(btn=>btn.addEventListener('click',()=>addReaction(btn.dataset.react))); }
+function renderMission(){ const d=todayISO(), bonus=dailyBonus(d), vibe=dailyMotivation(d), clean=cleanMotivation(d); $("missionCard").innerHTML=`<div class="mission restartMission"><div class="label">⚡ 30-Day Restart</div><b>Welcome to The Degens Fit Club.</b><span>Fresh energy. Small daily wins. Build habits that last—progress over perfection.</span></div><div class="mission"><div class="label">Daily Bonus Challenge</div><b>${esc(bonus.name.replace("Daily Bonus: ",""))}</b><span>${esc(bonus.detail)} Optional extra effort. Adapt it to your ability.</span></div><div class="mission"><div class="label">Clean Eating Motivation</div><b>${esc(clean.title)}</b><span>${esc(clean.detail)}</span></div><div class="mission"><div class="label">Today’s Spark</div><b>${esc(vibe.title)}</b><span>${esc(vibe.detail)}</span></div>`; }
 function renderMessageBoard(){ const box=$("messageBoard"); if(!box) return; const canPost=!!unlocked[selected]; const current=messages().slice().sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)); box.innerHTML=`<div class="composer"><div class="small"><b>Posting as ${esc(selected)}</b>${canPost?"":" — unlock this name before posting."}</div><div class="mentionWrap"><textarea id="messageInput" placeholder="Write a message… emojis welcome 😤🔥🎉. Type @ to tag someone."></textarea><div id="mentionPicker" class="mentionPicker">${PEOPLE.map(p=>`<button type="button" data-mention="${esc(tagFor(p))}">${esc(tagFor(p))}</button>`).join("")}</div></div><button class="btn primary" id="postMessageBtn" type="button">Post Message</button></div><div class="messageList">${current.length?current.map(m=>`<article class="msg"><div class="msgTop"><div><div class="msgAuthor">${esc(m.author||"Unknown")}</div><div class="msgTime">${esc(formatTime(m.updatedAt||m.createdAt))}${m.updatedAt&&m.updatedAt!==m.createdAt?" • edited":""}</div></div></div><div class="msgText">${messageTextHtml(m.text||"")}</div>${m.author===selected?`<div class="msgActions"><button type="button" data-edit-msg="${esc(m.id)}">Edit</button><button type="button" data-delete-msg="${esc(m.id)}">Delete</button></div>`:""}</article>`).join(""):`<div class="lockedPanel">No messages yet. Somebody say something motivational or mildly unhinged.</div>`}</div>`; const input=$("messageInput"), picker=$("mentionPicker"); input.addEventListener("input",()=>toggleMentionPicker(input,picker)); input.addEventListener("focus",()=>toggleMentionPicker(input,picker)); document.querySelectorAll("[data-mention]").forEach(btn=>btn.addEventListener("click",()=>insertMention(btn.dataset.mention))); $("postMessageBtn").addEventListener("click",postMessage); document.querySelectorAll("[data-edit-msg]").forEach(btn=>btn.addEventListener("click",()=>editMessage(btn.dataset.editMsg))); document.querySelectorAll("[data-delete-msg]").forEach(btn=>btn.addEventListener("click",()=>deleteMessage(btn.dataset.deleteMsg))); }
 function toggleMentionPicker(input,picker){ const before=input.value.slice(0,input.selectionStart||input.value.length), at=before.lastIndexOf("@"); const active=at>=0 && !/\s/.test(before.slice(at+1)); picker.classList.toggle("show",active); }
 function insertMention(tag){ const input=$("messageInput"), picker=$("mentionPicker"); const start=input.selectionStart||input.value.length, before=input.value.slice(0,start), after=input.value.slice(input.selectionEnd||start), at=before.lastIndexOf("@"); const prefix=at>=0?before.slice(0,at):before; input.value=prefix+tag+" "+after; picker.classList.remove("show"); input.focus(); input.selectionStart=input.selectionEnd=(prefix+tag+" ").length; }
@@ -366,7 +296,6 @@ function saveCalorieGoal(){ if(!unlocked[selected]){ openPin(selected,saveCalori
 function addMealEntry(entry){ const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k]._calorieMeals=calorieMeals(draft.logs[k]); draft.logs[k]._calorieMeals.push({...entry,createdAt:Date.now()}); renderCalorieCounter(); saveQuiet("Meal logged"); }
 function addManualMeal(){ if(!unlocked[selected]){ openPin(selected,addManualMeal); return; } const text=$("mealText").value.trim() || "Manual calorie entry", calories=Number($("manualCalories").value); if(!calories||calories<0){ toast("Enter calories first"); return; } addMealEntry({name:"Manual entry",text,calories:Math.round(calories),note:"Manual calorie log"}); $("mealText").value=""; $("manualCalories").value=""; }
 function deleteMeal(i){ if(!unlocked[selected]){ openPin(selected,()=>deleteMeal(i)); return; } const d=$("date").value,k=key(selected,d); if(!draft.logs?.[k]) return; draft.logs[k]._calorieMeals=calorieMeals(draft.logs[k]).filter((_,idx)=>idx!==i); renderCalorieCounter(); saveQuiet("Meal deleted"); }
-function renderRules(){ const rules=[...GOALS,{icon:"⚡",name:"Daily Bonus Challenge",points:1,target:7,detail:"A new no-equipment bonus challenge appears every day. Check it off for 1 extra point."}]; const scoreHtml=rules.map(g=>`<article class="weeklyPerson"><h3>${g.icon} ${esc(g.name)}</h3><div class="weeklyMeta">${g.points} pts • weekly target ${g.target}</div><div class="small">${esc(g.detail)}</div></article>`).join(""); const reminderHtml=REMINDERS.map(r=>`<article class="weeklyPerson"><h3>${r.icon} ${esc(r.name)}</h3><div class="weeklyMeta">Reminder only • no checkbox • 0 pts</div><div class="small">${esc(r.detail)}</div></article>`).join(""); $("rulesList").innerHTML=scoreHtml+reminderHtml; }
 
 const CALENDAR_HABITS = [
   {id:"_habitMove",label:"Move",icon:"💪",detail:"30 minutes of movement: walking, cycling, strength, or rowing. Split into 2 × 15 minutes if needed."},
@@ -416,29 +345,41 @@ async function toggleCalendarHabit(date,id,person=selected){
     console.error(e);
   }finally{calendarBusy=false;render();}
 }
-function shiftCalendarMonth(delta){const [y,m]=calendarMonth.split('-').map(Number),d=new Date(y,m-1+delta,1);calendarMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;calendarSaveMessage="";renderCalendar();}
+function shiftCalendarMonth(delta){const [y,m]=calendarMonth.split('-').map(Number),d=new Date(y,m-1+delta,1);calendarMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;calendarSaveMessage="";renderCalendar();renderClub();}
 function bootCalendar(){
   $("calendarPrev").onclick=()=>shiftCalendarMonth(-1);$("calendarNext").onclick=()=>shiftCalendarMonth(1);
-  $("calendarCurrent").onclick=()=>{calendarMonth=todayISO().slice(0,7);calendarSaveMessage="";renderCalendar();};
-  $("calendarMonth").onchange=e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){calendarMonth=e.target.value;calendarSaveMessage="";renderCalendar();}};
+  $("calendarCurrent").onclick=()=>{calendarMonth=todayISO().slice(0,7);calendarSaveMessage="";renderCalendar();renderClub();};
+  $("calendarMonth").onchange=e=>{if(/^\d{4}-(0[1-9]|1[0-2])$/.test(e.target.value)){calendarMonth=e.target.value;calendarSaveMessage="";renderCalendar();renderClub();}};
   $("calendarUnlock").onclick=()=>openPin(selected);
 }
 
-function render(){ renderPeople(); renderMission(); renderGoals(); renderLeader(); renderMessageBoard(); renderBanners(); renderWeek(); renderWeeklyAll(); renderGoalStatus(); renderBadges(); renderProgressVisuals(); renderHallOfShame(); renderReactions(); renderPrivateProgress(); renderCalendar(); renderCalorieCounter(); renderPinChange(); renderRules(); }
-function choosePerson(person){ selected=person; localStorage.setItem("ssc_selected",selected); render(); }
+
+// Consistency is measured from calendar habits, not retired challenge scoring.
+function habitDay(person,date){const log=getLog(draft,person,date);return CALENDAR_HABITS.some(h=>calendarChecked(log,h.id));}
+function habitStreak(person){let d=dateFromISO(todayISO()),n=0;if(!habitDay(person,fmt(d)))d.setDate(d.getDate()-1);for(let i=0;i<370;i++){if(!habitDay(person,fmt(d)))break;n++;d.setDate(d.getDate()-1);}return n;}
+function monthConsistency(person){const [y,m]=calendarMonth.split('-').map(Number),days=new Date(y,m,0).getDate();let active=0,habits=0,elapsed=0;for(let i=1;i<=days;i++){const d=`${calendarMonth}-${String(i).padStart(2,'0')}`;if(d>todayISO())continue;elapsed++;const log=getLog(draft,person,d),count=CALENDAR_HABITS.filter(h=>calendarChecked(log,h.id)).length;habits+=count;if(count)active++;}return {active,habits,elapsed};}
+function renderClub(){
+  const [y,m]=calendarMonth.split('-').map(Number),label=new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}),personal=monthConsistency(selected);
+  $("clubRange").textContent=`${label} · following the month selected on Today`;
+  $("clubPersonal").innerHTML=`<article class="progressCard"><h3>${esc(selected)} · showing up</h3><div class="consistencyNumber">${personal.active}<span> / ${personal.elapsed} days</span></div><p class="small">Days with at least one habit checked. Future days don’t count against you.</p></article><article class="progressCard"><h3>Current momentum</h3><div class="consistencyNumber">${habitStreak(selected)}<span> day streak</span></div><p class="small">Any calendar habit keeps the streak going. Yesterday still counts until you check in today.</p></article>`;
+  $("clubCrew").innerHTML=PEOPLE.map(person=>{const stats=monthConsistency(person),today=habitDay(person,todayISO());return `<article class="weeklyPerson"><h3>${esc(person)}</h3><p class="small">${stats.active} check-in days this month · ${habitStreak(person)} day streak</p><span class="crewStatus">${today?'✓ Showed up today':'A fresh chance today'}</span></article>`;}).join('');
+}
+async function savePrivateProgress(){
+ if(!unlocked[selected]){openPin(selected,savePrivateProgress);return;}
+ const person=selected,date=$("date").value,k=key(person,date),log=getLog(draft,person,date),fields={_weight:log._weight||"",_photo:log._photo||"",_note:log._note||""};
+ try{await setDoc(ref,{logs:{[k]:fields},updatedAt:serverTimestamp()},{merge:true});const snap=await getDoc(ref);if(Object.entries(fields).some(([field,value])=>snap.data()?.logs?.[k]?.[field]!==value))throw Error('Progress verification failed');toast('Private progress saved');}catch(e){console.error(e);toast('Save failed. Please try again.');}
+}
+
+function render(){ renderPeople(); renderMission(); renderCalendar(); renderClub(); renderMessageBoard(); renderPrivateProgress(); renderCalorieCounter(); renderPinChange(); $("toolsUnlock").textContent=unlocked[selected]?`${selected} unlocked ✓`:`Unlock ${selected}’s tools`; $("toolsUnlock").disabled=!!unlocked[selected]; }
+function choosePerson(person){ calendarSaveMessage=""; selected=person; localStorage.setItem("ssc_selected",selected); render(); }
 function openPin(person, afterUnlock=null){ pendingPerson=person; pendingAfterUnlock=afterUnlock; $("pinTitle").textContent=`Enter ${person}'s PIN`; $("pinInput").value=""; $("pinModal").classList.add("show"); setTimeout(()=>$("pinInput").focus(),50); }
 function closePin(){ $("pinModal").classList.remove("show"); pendingPerson=null; pendingAfterUnlock=null; }
 function submitPin(){ if(!pendingPerson) return; if($("pinInput").value===getPin(pendingPerson)){ const action=pendingAfterUnlock; unlocked[pendingPerson]=true; localStorage.setItem("ssc_unlocked",JSON.stringify(unlocked)); toast(`${pendingPerson} unlocked`); closePin(); if(action){ action(); } else render(); } else toast("Wrong PIN"); }
-function toggleGoal(goal,checked){ if(!unlocked[selected]){ openPin(selected,()=>toggleGoal(goal,checked)); render(); return; } const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k][goal]=checked; render(); }
-function updatePrivateProgress(){ if(!unlocked[selected]) return; const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k]._weight=$("weightInput").value.trim(); draft.logs[k]._photo=$("photoInput").value.trim(); draft.logs[k]._note=$("noteInput").value.trim(); $("summary").value=summaryText(); }
-function updateSaunaLog(){ if(!WELLNESS_PEOPLE.includes(selected) || !unlocked[selected]) return; const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k]._saunaUsed=$("saunaUsed").checked; draft.logs[k]._saunaTemp=$("saunaTemp").value.trim(); draft.logs[k]._saunaMinutes=$("saunaMinutes").value.trim(); draft.logs[k]._coldPlungeUsed=$("coldPlungeUsed").checked; draft.logs[k]._coldPlungeMinutes=$("coldPlungeMinutes").value.trim(); $("summary").value=summaryText(); renderWeek(); }
-function changePin(){ if(!unlocked[selected]){ openPin(selected,changePin); return; } const next=$("newPin").value.trim(), confirm=$("confirmPin").value.trim(); if(next.length<4){ toast("PIN must be at least 4 digits"); return; } if(next!==confirm){ toast("PINs do not match"); return; } ensureLogs(); draft.logs.__pins={...(draft.logs.__pins||{}),[selected]:next}; $("newPin").value=""; $("confirmPin").value=""; toast("New PIN ready. Hit Save / Send."); }
-function addReaction(emoji){ const sender=$("cheerSenderSelect")?.value || defaultCheerSender(); cheerSender=sender; localStorage.setItem("ssc_cheer_sender",sender); if(sender===selected){ toast("No self-cheers, legend. Pick someone else to hype you up."); return; } if(!unlocked[sender]){ openPin(sender,()=>addReaction(emoji)); return; } const k=key(selected,$("date").value); ensureLogs(); draft.logs.__reactions={...(draft.logs.__reactions||{})}; draft.logs.__reactions[k]={...(draft.logs.__reactions[k]||{})}; const info=reactionInfo(draft.logs.__reactions[k][emoji]); info.count+=1; info.senders[sender]=(info.senders[sender]||0)+1; draft.logs.__reactions[k][emoji]=info; renderReactions(); saveQuiet("Encouragement sent"); }
+function updatePrivateProgress(){ if(!unlocked[selected]) return; const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k]._weight=$("weightInput").value.trim(); draft.logs[k]._photo=$("photoInput").value.trim(); draft.logs[k]._note=$("noteInput").value.trim();  }
+async function changePin(){ if(!unlocked[selected]){openPin(selected,changePin);return;} const person=selected,next=$("newPin").value.trim(),confirm=$("confirmPin").value.trim();if(!/^[0-9]{4,}$/.test(next)){toast("Use at least 4 digits");return;}if(next!==confirm){toast("PINs do not match");return;}try{await setDoc(ref,{logs:{__pins:{[person]:next}},updatedAt:serverTimestamp()},{merge:true});const snap=await getDoc(ref);if(snap.data()?.logs?.__pins?.[person]!==next)throw Error('PIN verification failed');toast('PIN saved');renderPinChange();}catch(e){toast('PIN could not save. Try again.');}}
 async function saveQuiet(msg="Saved"){ try{ draft=migrateData(draft); delete draft._migratedNames; await setDoc(ref,{...draft,updatedAt:serverTimestamp()},{merge:false}); toast(msg); } catch(e){ console.error(e); toast("Save failed. Check connection."); } }
-async function saveCheckIn(){ if(!unlocked[selected]){ openPin(selected,saveCheckIn); return; } await saveQuiet("Check-in saved"); const txt=summaryText(); $("summary").value=txt; try{ await navigator.clipboard.writeText(txt); } catch{} }
-function clearDay(){ if(!unlocked[selected]){ openPin(selected,clearDay); return; } delete draft.logs[key(selected,$("date").value)]; render(); toast("Cleared locally. Hit Save."); }
 function switchTab(tab){ activeTab=tab; document.querySelectorAll('.tabBtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); document.querySelectorAll('.tabPanel').forEach(p=>p.classList.toggle('active',p.id===`tab-${tab}`)); window.scrollTo({top:0,behavior:'smooth'}); }
-async function boot(){ bootCalendar(); $("date").value=defaultChallengeDate(); document.querySelectorAll('.tabBtn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab))); $("pinSubmit").addEventListener("click",submitPin); $("pinCancel").addEventListener("click",closePin); $("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter") submitPin();}); $("saveBtn").addEventListener("click",saveCheckIn); $("clearBtn").addEventListener("click",clearDay); $("date").addEventListener("change",render); try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); ref=doc(db,"challenge_state",CHALLENGE_DOC); const snap=await getDoc(ref); if(!snap.exists()) await setDoc(ref,{logs:{},createdAt:serverTimestamp(),updatedAt:serverTimestamp()}); onSnapshot(ref, async (docSnap)=>{ remote=docSnap.exists()?migrateData(docSnap.data()):{logs:{}}; const migrated=!!remote._migratedNames; delete remote._migratedNames; draft=clone(remote); $("status").className="status ok"; $("status").textContent="Connected. Shared leaderboard is live."; render(); if(docSnap.exists()&&migrated){ try{ await setDoc(ref,{...remote,updatedAt:serverTimestamp()},{merge:false}); } catch(e){ console.warn("Migration save skipped",e); } } },err=>{ console.error(err); $("status").className="status bad"; $("status").textContent="Firebase connected, but Firestore read failed. Check rules."; render(); }); } catch(e){ console.error(e); $("status").className="status bad"; $("status").textContent="App loaded, but Firebase connection failed."; render(); } }
+async function boot(){ bootCalendar(); $("date").value=defaultChallengeDate(); document.querySelectorAll('.tabBtn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab))); $("pinSubmit").addEventListener("click",submitPin); $("pinCancel").addEventListener("click",closePin); $("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter") submitPin();}); $("savePrivateBtn").addEventListener("click",savePrivateProgress); $("toolsUnlock").onclick=()=>openPin(selected); $("date").addEventListener("change",render); try{ const app=initializeApp(firebaseConfig); db=getFirestore(app); ref=doc(db,"challenge_state",CHALLENGE_DOC); const snap=await getDoc(ref); if(!snap.exists()) await setDoc(ref,{logs:{},createdAt:serverTimestamp(),updatedAt:serverTimestamp()}); onSnapshot(ref, async (docSnap)=>{ remote=docSnap.exists()?migrateData(docSnap.data()):{logs:{}}; const migrated=!!remote._migratedNames; delete remote._migratedNames; draft=clone(remote); $("status").className="status ok"; $("status").textContent="Connected. Your club is in sync."; render(); if(docSnap.exists()&&migrated){ try{ await setDoc(ref,{...remote,updatedAt:serverTimestamp()},{merge:false}); } catch(e){ console.warn("Migration save skipped",e); } } },err=>{ console.error(err); $("status").className="status bad"; $("status").textContent="Firebase connected, but Firestore read failed. Check rules."; render(); }); } catch(e){ console.error(e); $("status").className="status bad"; $("status").textContent="App loaded, but Firebase connection failed."; render(); } }
 boot();
 </script>
 </body>
