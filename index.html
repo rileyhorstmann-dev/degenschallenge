@@ -120,6 +120,22 @@
     #savePrivateBtn{margin-top:14px}.calendarHome{margin-top:14px}#missionCard .mission span{line-height:1.6}.hero h1{line-height:1}
     @media(max-width:640px){.motivationGrid{grid-template-columns:1fr}.tabBtn{font-size:14px}.crewGrid{grid-template-columns:1fr}}
 
+
+    /* Member switcher and centered motivation / month polish */
+    .personPicker{text-align:center;gap:12px}.viewingLabel{color:var(--blue);font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.16em}
+    .personTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .memberTab{min-height:52px;padding:10px 5px;border-radius:14px;border:1px solid rgba(0,245,255,.28);background:#100a1e;color:#e7dff1;font-weight:800;cursor:pointer;overflow-wrap:anywhere;line-height:1.3;transition:background .15s,border-color .15s}
+    .memberTab.active{background:linear-gradient(130deg,rgba(255,43,214,.25),rgba(0,245,255,.2));color:#fff;border-color:#00f5ff;box-shadow:0 0 16px rgba(0,245,255,.18),inset 0 -3px #00f5ff}
+    .memberHint{margin:0;font-size:12px}.mission{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px;padding:22px}.mission span{max-width:680px}.restartMission,.sparkMission{grid-column:1/-1}
+    .motivationGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.calendarHeader{justify-content:center;text-align:center;flex-direction:column}.calendarHeader .small{margin:8px 0}.habitLegend article{text-align:center;display:flex;flex-direction:column;align-items:center;padding:16px 12px}.habitLegend p{line-height:1.6}.habitLegend{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .calendarNav{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;max-width:440px;margin:20px auto;padding:12px;background:linear-gradient(120deg,#160b25,#07141c);border:1px solid rgba(0,245,255,.35);border-radius:20px;box-shadow:0 0 20px rgba(0,245,255,.08)}
+    .monthDisplay{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.monthDisplay #calendarMonthName{font-weight:900;font-size:26px;color:#fff;text-shadow:0 0 14px rgba(0,245,255,.3)}.monthDisplay #calendarYear{font-size:12px;color:#cabdda;letter-spacing:.18em}
+    .monthArrow{width:44px;min-height:48px;border:1px solid rgba(0,245,255,.3);border-radius:13px;background:rgba(0,245,255,.07);color:#b3fbff;font-size:32px;cursor:pointer;line-height:1}
+    .monthCurrent{grid-column:1/-1;justify-self:center;border:0;background:transparent;color:#bafaff;text-decoration:underline;text-underline-offset:4px;font-size:12px;min-height:32px;padding:4px 12px;cursor:pointer}
+    .calendarFooter,#calendarSaveState{text-align:center}.sectionTitle:has(h2:only-child){justify-content:center}.motivationGrid .mission .label{line-height:1.5}
+    @media(max-width:940px){.habitLegend{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:640px){.personTabs{gap:4px}.memberTab{font-size:11px;padding:8px 2px;min-height:52px;border-radius:10px}.personPicker{padding:12px 8px}.motivationGrid{grid-template-columns:1fr}.habitLegend{grid-template-columns:1fr}.mission{min-height:0;padding:20px 16px}.monthDisplay #calendarMonthName{font-size:24px}}
+
   </style>
 </head>
 <body>
@@ -130,7 +146,7 @@
     <div id="status" class="status">Connecting to Firebase…</div>
   </section>
 
-  <section class="personPicker glass"><label for="personSelect">Viewing</label><select id="personSelect" class="personSelect"></select></section>
+  <section class="personPicker glass"><div class="viewingLabel" id="viewingLabel">Viewing</div><div id="personTabs" class="personTabs" role="group" aria-labelledby="viewingLabel"></div><p class="small memberHint">View anyone’s habits. Unlock the selected name to make changes.</p></section>
 
   <nav class="tabs glass" aria-label="App tabs">
     <button class="tabBtn active" data-tab="today" type="button">Today</button>
@@ -141,8 +157,8 @@
     <section class="card glass"><div class="sectionTitle"><div><h2>Today</h2><p class="small">A little momentum. A few good choices. One day at a time.</p></div></div><div id="missionCard" class="motivationGrid"></div></section>
     <section class="card glass calendarHome">
     <div class="calendarHeader"><div><h2 id="calendarTitle">Monthly Reset</h2><p class="small">Small daily habits. Progress over perfection.</p></div><button class="btn" id="calendarUnlock" type="button">Unlock my checklist</button></div>
-    <div class="calendarNav"><button class="btn" id="calendarPrev" aria-label="Previous month" type="button">←</button><label class="small" for="calendarMonth">Month</label><input type="month" id="calendarMonth" aria-label="Checklist month"><button class="btn" id="calendarNext" aria-label="Next month" type="button">→</button><button class="btn" id="calendarCurrent" type="button">This month</button></div>
-    <details><summary>Habit guide · what counts?</summary><div id="habitLegend" class="habitLegend"></div></details>
+    <div class="calendarNav" aria-label="Calendar month navigation"><button class="monthArrow" id="calendarPrev" aria-label="Previous month" type="button">‹</button><div class="monthDisplay" aria-live="polite"><span id="calendarMonthName"></span><span id="calendarYear"></span></div><button class="monthArrow" id="calendarNext" aria-label="Next month" type="button">›</button><button class="monthCurrent" id="calendarCurrent" type="button">Back to this month</button></div>
+    <div id="habitLegend" class="habitLegend" aria-label="Daily habits and descriptions"></div>
     <p class="small">Tap a box to check or uncheck it. Each change saves automatically. Future days stay locked. Your five daily habits live here—one checklist, no scorekeeping.</p>
     <div id="calendarSaveState" role="status" aria-live="polite"></div><div id="calendarGrid"></div>
     <div class="calendarFooter">Missed a day? No starting over. Just pick it back up tomorrow.</div>
@@ -151,7 +167,7 @@
   <section id="tab-club" class="tabPanel">
     <section class="card glass"><div class="sectionTitle"><div><h2>Club Progress</h2><p class="small" id="clubRange"></p></div></div><div id="clubPersonal" class="progressGrid"></div><h3 style="margin-top:20px">The crew is showing up</h3><p class="small">Every check-in counts. No rankings, just steady momentum together.</p><div id="clubCrew" class="crewGrid"></div></section>
     <section class="card glass"><h2>Club Chat</h2><p class="small">Share a win, a photo link, or tomorrow’s plan. Encourage the crew.</p><div id="messageBoard"></div></section>
-    <section class="card glass"><h2>My Tools</h2><p class="small">Optional personal tools, kept out of the daily flow.</p><button class="btn" id="toolsUnlock" type="button">Unlock my tools</button>
+    <section class="card glass"><h2>My Tools</h2><p class="small">Optional personal tools, kept out of the daily flow.</p><p class="small">Privacy note: the PIN hides these panels in the app. Secure owner-only database access is not configured yet.</p><button class="btn" id="toolsUnlock" type="button">Unlock my tools</button>
       <details class="toolDetails"><summary>Weigh-in &amp; progress notes</summary><label class="small" for="date">Progress date</label><input id="date" type="date"><div id="privateProgress"></div><button class="btn primary" id="savePrivateBtn" type="button">Save private progress</button></details>
       <details class="toolDetails"><summary>Calorie tracker</summary><p class="small">Uses the progress date above.</p><div id="calorieCounter"></div></details>
       <details class="toolDetails"><summary>PIN settings</summary><div id="pinChange"></div></details>
@@ -253,7 +269,9 @@ let draft = {logs:{}};
 let selected = localStorage.getItem("ssc_selected") || "Riley";
 if(RENAMES[selected]){ selected = RENAMES[selected]; localStorage.setItem("ssc_selected", selected); }
 if(!PEOPLE.includes(selected)){ selected = "Riley"; localStorage.setItem("ssc_selected", selected); }
-let unlocked = JSON.parse(localStorage.getItem("ssc_unlocked") || "{}");
+// PIN unlocks are session-only. Never reuse another member's unlocked state.
+let unlocked = {};
+localStorage.removeItem("ssc_unlocked");
 let unlockedMigrated = false;
 Object.entries(RENAMES).forEach(([oldName,newName])=>{ if(unlocked[oldName]){ unlocked[newName] = true; delete unlocked[oldName]; unlockedMigrated = true; }});
 Object.keys(unlocked).forEach(name=>{ if(!PEOPLE.includes(name)){ delete unlocked[name]; unlockedMigrated = true; }});
@@ -274,9 +292,9 @@ function getLog(source, person, date){ return source.logs?.[key(person,date)] ||
 function dailyBonus(date){ const idx=[...date].reduce((s,c)=>s+c.charCodeAt(0),0)%BONUS_CHALLENGES.length; const [name,detail]=BONUS_CHALLENGES[idx]; return {id:"bonus", icon:"⚡", name:`Daily Bonus: ${name}`, short:"Daily bonus", detail}; }
 function dailyMotivation(date){ const idx=([...date].reduce((s,c)=>s+c.charCodeAt(0),0)+3)%MOTIVATIONS.length; const [title,detail]=MOTIVATIONS[idx]; return {title,detail}; }
 function yesterdayISO(){ const d=dateFromISO(todayISO()); d.setDate(d.getDate()-1); return fmt(d); }
-function renderPeople(){ const sel=$("personSelect"); sel.innerHTML=PEOPLE.map(p=>`<option value="${esc(p)}" ${p===selected?'selected':''}>${esc(p)}</option>`).join(""); sel.onchange=()=>choosePerson(sel.value); }
+function renderPeople(){ $("personTabs").innerHTML=PEOPLE.map(p=>`<button class="memberTab ${p===selected?'active':''}" type="button" data-person="${esc(p)}" aria-pressed="${p===selected}">${esc(p)}</button>`).join(""); document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>choosePerson(b.dataset.person)); }
 function cleanMotivation(date){ const idx=([...date].reduce((s,c)=>s+c.charCodeAt(0),0)+7)%CLEAN_MOTIVATIONS.length; const [title,detail]=CLEAN_MOTIVATIONS[idx]; return {title,detail}; }
-function renderMission(){ const d=todayISO(), bonus=dailyBonus(d), vibe=dailyMotivation(d), clean=cleanMotivation(d); $("missionCard").innerHTML=`<div class="mission restartMission"><div class="label">⚡ 30-Day Restart</div><b>Welcome to The Degens Fit Club.</b><span>Fresh energy. Small daily wins. Build habits that last—progress over perfection.</span></div><div class="mission"><div class="label">Daily Bonus Challenge</div><b>${esc(bonus.name.replace("Daily Bonus: ",""))}</b><span>${esc(bonus.detail)} Optional extra effort. Adapt it to your ability.</span></div><div class="mission"><div class="label">Clean Eating Motivation</div><b>${esc(clean.title)}</b><span>${esc(clean.detail)}</span></div><div class="mission"><div class="label">Today’s Spark</div><b>${esc(vibe.title)}</b><span>${esc(vibe.detail)}</span></div>`; }
+function renderMission(){ const d=todayISO(), bonus=dailyBonus(d), vibe=dailyMotivation(d), clean=cleanMotivation(d); $("missionCard").innerHTML=`<div class="mission restartMission"><div class="label">⚡ 30-Day Restart</div><b>Welcome to The Degens Fit Club.</b><span>Fresh energy. Small daily wins. Build habits that last—progress over perfection.</span></div><div class="mission"><div class="label">Daily Bonus Challenge</div><b>${esc(bonus.name.replace("Daily Bonus: ",""))}</b><span>${esc(bonus.detail)} Optional extra effort. Adapt it to your ability.</span></div><div class="mission"><div class="label">Clean Eating Motivation</div><b>${esc(clean.title)}</b><span>${esc(clean.detail)}</span></div><div class="mission sparkMission"><div class="label">Today’s Spark</div><b>${esc(vibe.title)}</b><span>${esc(vibe.detail)}</span></div>`; }
 function renderMessageBoard(){ const box=$("messageBoard"); if(!box) return; const canPost=!!unlocked[selected]; const current=messages().slice().sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0)); box.innerHTML=`<div class="composer"><div class="small"><b>Posting as ${esc(selected)}</b>${canPost?"":" — unlock this name before posting."}</div><div class="mentionWrap"><textarea id="messageInput" placeholder="Write a message… emojis welcome 😤🔥🎉. Type @ to tag someone."></textarea><div id="mentionPicker" class="mentionPicker">${PEOPLE.map(p=>`<button type="button" data-mention="${esc(tagFor(p))}">${esc(tagFor(p))}</button>`).join("")}</div></div><button class="btn primary" id="postMessageBtn" type="button">Post Message</button></div><div class="messageList">${current.length?current.map(m=>`<article class="msg"><div class="msgTop"><div><div class="msgAuthor">${esc(m.author||"Unknown")}</div><div class="msgTime">${esc(formatTime(m.updatedAt||m.createdAt))}${m.updatedAt&&m.updatedAt!==m.createdAt?" • edited":""}</div></div></div><div class="msgText">${messageTextHtml(m.text||"")}</div>${m.author===selected?`<div class="msgActions"><button type="button" data-edit-msg="${esc(m.id)}">Edit</button><button type="button" data-delete-msg="${esc(m.id)}">Delete</button></div>`:""}</article>`).join(""):`<div class="lockedPanel">No messages yet. Somebody say something motivational or mildly unhinged.</div>`}</div>`; const input=$("messageInput"), picker=$("mentionPicker"); input.addEventListener("input",()=>toggleMentionPicker(input,picker)); input.addEventListener("focus",()=>toggleMentionPicker(input,picker)); document.querySelectorAll("[data-mention]").forEach(btn=>btn.addEventListener("click",()=>insertMention(btn.dataset.mention))); $("postMessageBtn").addEventListener("click",postMessage); document.querySelectorAll("[data-edit-msg]").forEach(btn=>btn.addEventListener("click",()=>editMessage(btn.dataset.editMsg))); document.querySelectorAll("[data-delete-msg]").forEach(btn=>btn.addEventListener("click",()=>deleteMessage(btn.dataset.deleteMsg))); }
 function toggleMentionPicker(input,picker){ const before=input.value.slice(0,input.selectionStart||input.value.length), at=before.lastIndexOf("@"); const active=at>=0 && !/\s/.test(before.slice(at+1)); picker.classList.toggle("show",active); }
 function insertMention(tag){ const input=$("messageInput"), picker=$("mentionPicker"); const start=input.selectionStart||input.value.length, before=input.value.slice(0,start), after=input.value.slice(input.selectionEnd||start), at=before.lastIndexOf("@"); const prefix=at>=0?before.slice(0,at):before; input.value=prefix+tag+" "+after; picker.classList.remove("show"); input.focus(); input.selectionStart=input.selectionEnd=(prefix+tag+" ").length; }
@@ -310,7 +328,8 @@ function renderCalendar(){
   const [year,month]=calendarMonth.split('-').map(Number), days=new Date(year,month,0).getDate();
   const monthLabel=new Date(year,month-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});
   $("calendarTitle").textContent=`${selected} · ${monthLabel} Reset`;
-  $("calendarMonth").value=calendarMonth;
+  $("calendarMonthName").textContent=new Date(year,month-1,1).toLocaleDateString(undefined,{month:'long'});
+  $("calendarYear").textContent=String(year);
   $("calendarUnlock").textContent=unlocked[selected]?`${selected} unlocked ✓`:`Unlock ${selected}`;
   $("calendarUnlock").disabled=!!unlocked[selected];
   $("calendarSaveState").textContent=calendarSaveMessage || (unlocked[selected]?"Ready · tap any completed habit to save it.":"Viewing only · unlock your name to check off habits.");
@@ -349,7 +368,6 @@ function shiftCalendarMonth(delta){const [y,m]=calendarMonth.split('-').map(Numb
 function bootCalendar(){
   $("calendarPrev").onclick=()=>shiftCalendarMonth(-1);$("calendarNext").onclick=()=>shiftCalendarMonth(1);
   $("calendarCurrent").onclick=()=>{calendarMonth=todayISO().slice(0,7);calendarSaveMessage="";renderCalendar();renderClub();};
-  $("calendarMonth").onchange=e=>{if(/^\d{4}-(0[1-9]|1[0-2])$/.test(e.target.value)){calendarMonth=e.target.value;calendarSaveMessage="";renderCalendar();renderClub();}};
   $("calendarUnlock").onclick=()=>openPin(selected);
 }
 
@@ -371,10 +389,10 @@ async function savePrivateProgress(){
 }
 
 function render(){ renderPeople(); renderMission(); renderCalendar(); renderClub(); renderMessageBoard(); renderPrivateProgress(); renderCalorieCounter(); renderPinChange(); $("toolsUnlock").textContent=unlocked[selected]?`${selected} unlocked ✓`:`Unlock ${selected}’s tools`; $("toolsUnlock").disabled=!!unlocked[selected]; }
-function choosePerson(person){ calendarSaveMessage=""; selected=person; localStorage.setItem("ssc_selected",selected); render(); }
+function choosePerson(person){ if(!PEOPLE.includes(person)||person===selected)return; closePin(); unlocked={}; localStorage.removeItem("ssc_unlocked"); calendarSaveMessage=""; selected=person; localStorage.setItem("ssc_selected",selected); document.querySelectorAll('.toolDetails').forEach(d=>d.open=false); render(); }
 function openPin(person, afterUnlock=null){ pendingPerson=person; pendingAfterUnlock=afterUnlock; $("pinTitle").textContent=`Enter ${person}'s PIN`; $("pinInput").value=""; $("pinModal").classList.add("show"); setTimeout(()=>$("pinInput").focus(),50); }
 function closePin(){ $("pinModal").classList.remove("show"); pendingPerson=null; pendingAfterUnlock=null; }
-function submitPin(){ if(!pendingPerson) return; if($("pinInput").value===getPin(pendingPerson)){ const action=pendingAfterUnlock; unlocked[pendingPerson]=true; localStorage.setItem("ssc_unlocked",JSON.stringify(unlocked)); toast(`${pendingPerson} unlocked`); closePin(); if(action){ action(); } else render(); } else toast("Wrong PIN"); }
+function submitPin(){ if(!pendingPerson) return; if($("pinInput").value===getPin(pendingPerson)){ const action=pendingAfterUnlock; unlocked[pendingPerson]=true; toast(`${pendingPerson} unlocked`); closePin(); if(action){ action(); } else render(); } else toast("Wrong PIN"); }
 function updatePrivateProgress(){ if(!unlocked[selected]) return; const d=$("date").value,k=key(selected,d); ensureLogs(); draft.logs[k]={...(draft.logs[k]||{})}; draft.logs[k]._weight=$("weightInput").value.trim(); draft.logs[k]._photo=$("photoInput").value.trim(); draft.logs[k]._note=$("noteInput").value.trim();  }
 async function changePin(){ if(!unlocked[selected]){openPin(selected,changePin);return;} const person=selected,next=$("newPin").value.trim(),confirm=$("confirmPin").value.trim();if(!/^[0-9]{4,}$/.test(next)){toast("Use at least 4 digits");return;}if(next!==confirm){toast("PINs do not match");return;}try{await setDoc(ref,{logs:{__pins:{[person]:next}},updatedAt:serverTimestamp()},{merge:true});const snap=await getDoc(ref);if(snap.data()?.logs?.__pins?.[person]!==next)throw Error('PIN verification failed');toast('PIN saved');renderPinChange();}catch(e){toast('PIN could not save. Try again.');}}
 async function saveQuiet(msg="Saved"){ try{ draft=migrateData(draft); delete draft._migratedNames; await setDoc(ref,{...draft,updatedAt:serverTimestamp()},{merge:false}); toast(msg); } catch(e){ console.error(e); toast("Save failed. Check connection."); } }
