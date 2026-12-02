@@ -153,6 +153,15 @@
       #habitLegend p{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
       #habitLegend article:last-child p{max-width:320px}
     }
+
+    /* Checklist category context: sticky headings and a moving Today divider. */
+    .habitTable{overflow:visible}
+    .habitTable thead th{position:sticky;top:var(--checklistHeaderTop,64px);z-index:6;background:#130c20;box-shadow:0 3px 0 #00b8c5,0 6px 15px rgba(0,0,0,.35)}
+    .habitTable .todayHabitHeader td{background:#132431;color:#c5fbff;font-size:12px;line-height:1.5;font-weight:850;padding:10px 2px;border-top:2px solid #00d7df;border-bottom:1px solid #00a5b5}
+    .habitTable .todayHabitHeader td:first-child{font-size:10px;overflow-wrap:anywhere}
+    .habitTable .calendarToday th{color:#bafff7;font-weight:900}
+    @media(max-width:640px){.habitTable .todayHabitHeader td{font-size:10px}}
+
   </style>
 </head>
 <body>
@@ -354,7 +363,8 @@ function renderCalendar(){
   let completed=0;
   const rows=Array.from({length:days},(_,i)=>{
     const d=`${calendarMonth}-${String(i+1).padStart(2,'0')}`, log=getLog(draft,selected,d), future=d>todayISO();
-    return `<tr class="${d===todayISO()?'calendarToday':''}"><th scope="row">${String(i+1).padStart(2,'0')}<span class="habitDayName">${dateFromISO(d).toLocaleDateString(undefined,{weekday:'short'})}</span></th>${CALENDAR_HABITS.map(h=>{
+    const todayHeader=d===todayISO()?`<tr class="todayHabitHeader" aria-hidden="true"><td>Today</td>${CALENDAR_HABITS.map(h=>`<td><span>${h.icon}</span><br>${h.label}</td>`).join('')}</tr>`:"";
+    return `${todayHeader}<tr class="${d===todayISO()?'calendarToday':''}"><th scope="row">${String(i+1).padStart(2,'0')}<span class="habitDayName">${dateFromISO(d).toLocaleDateString(undefined,{weekday:'short'})}</span></th>${CALENDAR_HABITS.map(h=>{
       const checked=calendarChecked(log,h.id); if(checked) completed++;
       return `<td><button class="habitCheck" type="button" data-habit="${h.id}" data-day="${d}" aria-label="${esc(selected+' · '+d+' · '+h.label)}" aria-pressed="${checked}" ${future||calendarBusy?'disabled':''}>${checked?'✓':'□'}</button></td>`;
     }).join('')}</tr>`;
@@ -382,7 +392,20 @@ async function toggleCalendarHabit(date,id,person=selected){
   }finally{calendarBusy=false;render();}
 }
 function shiftCalendarMonth(delta){const [y,m]=calendarMonth.split('-').map(Number),d=new Date(y,m-1+delta,1);calendarMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;calendarSaveMessage="";renderCalendar();renderClub();}
+let lastCalendarDay=todayISO();
+function refreshCalendarDay(){
+  const next=todayISO(); if(next===lastCalendarDay || calendarBusy)return;
+  if(calendarMonth===lastCalendarDay.slice(0,7))calendarMonth=next.slice(0,7);
+  lastCalendarDay=next; calendarSaveMessage="";
+  renderMission();renderCalendar();renderClub();
+}
 function bootCalendar(){
+  const tabs=document.querySelector('.tabs');
+  const sizeHeader=()=>document.documentElement.style.setProperty('--checklistHeaderTop',`${Math.ceil(tabs.getBoundingClientRect().height)+8}px`);
+  sizeHeader();new ResizeObserver(sizeHeader).observe(tabs);
+  setInterval(refreshCalendarDay,30000);
+  window.addEventListener('focus',refreshCalendarDay);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCalendarDay();});
   $("calendarPrev").onclick=()=>shiftCalendarMonth(-1);$("calendarNext").onclick=()=>shiftCalendarMonth(1);
   $("calendarCurrent").onclick=()=>{calendarMonth=todayISO().slice(0,7);calendarSaveMessage="";renderCalendar();renderClub();};
   $("calendarUnlock").onclick=()=>openPin(selected);
