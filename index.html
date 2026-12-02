@@ -363,7 +363,7 @@ function renderCalendar(){
   let completed=0;
   const rows=Array.from({length:days},(_,i)=>{
     const d=`${calendarMonth}-${String(i+1).padStart(2,'0')}`, log=getLog(draft,selected,d), future=d>todayISO();
-    const todayHeader=d===todayISO()?`<tr class="todayHabitHeader" aria-hidden="true"><td>Today</td>${CALENDAR_HABITS.map(h=>`<td><span>${h.icon}</span><br>${h.label}</td>`).join('')}</tr>`:"";
+    const todayHeader=d===todayISO()?`<tr class="todayHabitHeader" aria-hidden="true"><td></td>${CALENDAR_HABITS.map(h=>`<td><span>${h.icon}</span><br>${h.label}</td>`).join('')}</tr>`:"";
     return `${todayHeader}<tr class="${d===todayISO()?'calendarToday':''}"><th scope="row">${String(i+1).padStart(2,'0')}<span class="habitDayName">${dateFromISO(d).toLocaleDateString(undefined,{weekday:'short'})}</span></th>${CALENDAR_HABITS.map(h=>{
       const checked=calendarChecked(log,h.id); if(checked) completed++;
       return `<td><button class="habitCheck" type="button" data-habit="${h.id}" data-day="${d}" aria-label="${esc(selected+' · '+d+' · '+h.label)}" aria-pressed="${checked}" ${future||calendarBusy?'disabled':''}>${checked?'✓':'□'}</button></td>`;
