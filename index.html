@@ -136,6 +136,14 @@
     @media(max-width:940px){.habitLegend{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:640px){.personTabs{gap:4px}.memberTab{font-size:11px;padding:8px 2px;min-height:52px;border-radius:10px}.personPicker{padding:12px 8px}.motivationGrid{grid-template-columns:1fr}.habitLegend{grid-template-columns:1fr}.mission{min-height:0;padding:20px 16px}.monthDisplay #calendarMonthName{font-size:24px}}
 
+    /* Mobile quad: four compact motivation cards, desktop unchanged. */
+    @media(max-width:640px){
+      #missionCard.motivationGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+      #missionCard .mission{grid-column:auto;min-width:0;min-height:0;padding:12px 9px;border-radius:16px;justify-content:flex-start}
+      #missionCard .mission .label{font-size:10px;letter-spacing:.06em;line-height:1.4}
+      #missionCard .mission b{font-size:15px;line-height:1.25;margin-top:7px;overflow-wrap:anywhere}
+      #missionCard .mission span{font-size:12px;line-height:1.45;font-weight:600;margin-top:7px;overflow-wrap:anywhere}
+    }
   </style>
 </head>
 <body>
